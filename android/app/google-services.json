@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "928995654846",
+    "project_id": "lifttalk-faebd",
+    "storage_bucket": "lifttalk-faebd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:928995654846:android:d9b99e192c4f3ff55b32ef",
+        "android_client_info": {
+          "package_name": "com.example.proj2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3Ns2NpuHUWPJXvEGDb9OwEDA0R5jUcyM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
