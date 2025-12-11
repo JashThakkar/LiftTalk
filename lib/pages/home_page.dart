@@ -49,11 +49,11 @@ class _HomePageState extends State<HomePage> {
   currentIndex: _index,
   onTap: (i) => setState(() => _index = i),
 
-  backgroundColor: Colors.white,          // NAV BAR BACKGROUND
-  selectedItemColor: Colors.purple,       // ACTIVE TAB COLOR
-  unselectedItemColor: Colors.grey,       // INACTIVE TAB COLOR
-  showUnselectedLabels: true,             // SHOW LABELS ALWAYS
-  type: BottomNavigationBarType.fixed,    // PREVENT SHIFTING
+  backgroundColor: Colors.white,         
+  selectedItemColor: Colors.purple,      
+  unselectedItemColor: Colors.grey,       
+  showUnselectedLabels: true,             
+  type: BottomNavigationBarType.fixed,    
 
   items: const [
     BottomNavigationBarItem(
