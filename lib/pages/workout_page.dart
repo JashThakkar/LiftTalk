@@ -22,6 +22,31 @@ class _WorkoutPageState extends State<WorkoutPage> {
   final _auth = FirebaseAuth.instance;
   final _workouts = FirebaseFirestore.instance.collection('workouts');
 
+  String _firstName = "Unknown"; // Default value
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFirstName();
+  }
+
+  Future<void> _loadFirstName() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+
+    final snap = await FirebaseFirestore.instance
+      .collection('users')
+      .doc(user.uid)
+      .get();
+
+    final data = snap.data();
+    if (data == null) return;
+
+    setState(() {
+      _firstName = (data['firstName'] ?? "Unknown").toString();
+    });
+  }
+
   Future<void> _saveWorkout() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -38,6 +63,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
 
     await _workouts.add({
       'userId': user.uid,
+      'firstName': _firstName,
       'title': _titleCtrl.text.trim(),
       'type': _typeCtrl.text.trim(),
       'duration': int.tryParse(_durationCtrl.text) ?? 0,

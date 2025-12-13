@@ -36,6 +36,7 @@ class FeedPage extends StatelessWidget {
             itemBuilder: (_, i) {
               final d = docs[i].data();
               final title = d['title'] ?? 'Workout';
+              final name = (d['firstName'] ?? 'admin').toString();
               final type = d['type'] ?? '';
               final mins = d['duration'] ?? 0;
               final sets = d['sets'] ?? 0;
@@ -46,7 +47,7 @@ class FeedPage extends StatelessWidget {
                   leading: const CircleAvatar(
                     child: Icon(Icons.fitness_center),
                   ),
-                  title: Text(title),
+                  title: Text("$name • $title"),
                   subtitle: Text("$type • $mins min • $sets sets"),
                   trailing: Text(
                     _formatDate(d['date']),
