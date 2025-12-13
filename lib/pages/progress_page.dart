@@ -12,7 +12,7 @@ class ProgressPage extends StatelessWidget {
     return FirebaseFirestore.instance
         .collection('workouts')
         .where('userId', isEqualTo: user.uid)
-        .orderBy('date', descending: true)
+        .limit(20)
         .snapshots();
   }
 

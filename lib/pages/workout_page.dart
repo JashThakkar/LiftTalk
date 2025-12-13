@@ -63,7 +63,6 @@ class _WorkoutPageState extends State<WorkoutPage> {
 
     return _workouts
         .where("userId", isEqualTo: user.uid)
-        .orderBy("date", descending: true)
         .limit(20)
         .snapshots();
   }
@@ -124,6 +123,18 @@ class _WorkoutPageState extends State<WorkoutPage> {
               child: StreamBuilder(
                 stream: _recentWorkouts(),
                 builder: (context, snapshot) {
+                  debugPrint(
+                      "RECENT WORKOUTS -> state=${snapshot.connectionState} "
+                          "hasData=${snapshot.hasData} hasError=${snapshot.hasError} "
+                          "error=${snapshot.error}"
+                  );
+
+                  if (snapshot.hasError) {
+                    return Center(
+                      child: Text("Error: ${snapshot.error}"),
+                    );
+                  }
+
                   if (!snapshot.hasData) {
                     return const Center(child: CircularProgressIndicator());
                   }
