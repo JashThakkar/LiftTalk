@@ -21,14 +21,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: FirebaseAuth.instance.currentUser == null
-          ? '/login'
-          : '/home',
       routes: {
         '/login': (_) => const LoginPage(),
         '/signup': (_) => const SignupPage(),
         '/home': (_) => const HomePage(),
       },
+      home: FirebaseAuth.instance.currentUser == null
+          ? const LoginPage()
+          : const HomePage(),
+
     );
   }
 }
